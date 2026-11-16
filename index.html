@@ -15,7 +15,7 @@
     --ink: #14213D;        /* drawing-ink navy */
     --ink-soft: #4A5672;
     --rule: #C5D0CF;
-    --box: #C2185B;        /* detection-box magenta */
+    --box: #C2185B;        /* accent */
     --wheat: #9A6B12;      /* wheat ochre, used once */
     --sans: "Schibsted Grotesk", system-ui, sans-serif;
     --serif: "Source Serif 4", Georgia, serif;
@@ -48,46 +48,20 @@
   header.bar nav a { text-decoration: none; }
   header.bar nav a:hover { text-decoration: underline; text-decoration-color: var(--box); }
 
-  /* ---------- hero: the name, "detected" ---------- */
+  /* ---------- hero ---------- */
   .hero { padding: clamp(3rem, 10vw, 7.5rem) 0 clamp(3rem, 8vw, 6rem); }
-  .det {
-    position: relative; display: inline-block;
-  }
-  .det::before {
-    content: ""; position: absolute; inset: -.12em -.18em;
-    border: 2px solid var(--box);
-    clip-path: inset(0 100% 100% 0);
-    animation: draw .7s cubic-bezier(.6,.0,.2,1) forwards;
-    animation-delay: var(--d, 0s);
-    pointer-events: none;
-  }
-  .det > .tag {
-    position: absolute; left: -.18em; bottom: calc(100% + .12em);
-    background: var(--box); color: #fff;
-    font: 500 .8125rem/1 var(--sans); letter-spacing: .01em;
-    padding: .3em .45em .32em; white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-    opacity: 0; animation: tag .25s ease-out forwards;
-    animation-delay: calc(var(--d, 0s) + .6s);
-  }
-  @keyframes draw { to { clip-path: inset(-4px -4px -4px -4px); } }
-  @keyframes tag  { to { opacity: 1; } }
 
   .hero h1 {
     margin: 0;
     font: 800 clamp(3rem, 10.5vw, 8.25rem)/.92 var(--sans);
     letter-spacing: -.035em;
   }
-  .hero h1 .det { margin-top: .55em; }
   .hero .lede {
-    margin: clamp(3.25rem, 7vw, 4.5rem) 0 0;
+    margin: clamp(2rem, 5vw, 3rem) 0 0;
     max-width: 40rem;
     font: 400 clamp(1.25rem, 2.4vw, 1.625rem)/1.45 var(--serif);
     color: var(--ink);
   }
-  .hero .lede.det { display: block; }
-  .hero .lede.det::before { inset: -.6rem -.8rem; }
-  .hero .lede.det > .tag { left: -.8rem; bottom: calc(100% + .6rem); font-size: .75rem; }
   .hero .cta { margin-top: 2.25rem; display: flex; gap: .75rem; flex-wrap: wrap; font-family: var(--sans); }
   .btn {
     display: inline-block; padding: .7rem 1.1rem; font: 500 1rem/1 var(--sans);
@@ -152,10 +126,6 @@
     dl.skills dd { margin-bottom: .9rem; }
     header.bar { flex-direction: column; gap: .5rem; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .det::before { animation: none; clip-path: none; }
-    .det > .tag { animation: none; opacity: 1; }
-  }
 </style>
 </head>
 <body>
@@ -173,9 +143,9 @@
   <main id="top">
     <section class="hero" aria-label="Introduction">
       <h1>
-        <span class="det" style="--d:.15s"><span class="tag" aria-hidden="true">ml_engineer 0.98</span>Jewaira<br>Khurshid Wani</span>
+        Jewaira<br>Khurshid Wani
       </h1>
-      <p class="lede det" style="--d:.9s"><span class="tag" aria-hidden="true">summary 0.95</span>I build production AI systems: LLM agents that cite their evidence,
+      <p class="lede">I build production AI systems: LLM agents that cite their evidence,
         computer vision that reads engineering drawings, and multimodal models that diagnose crop disease from a photo of a leaf.</p>
       <div class="cta">
         <a class="btn primary" href="#work">See my work</a>
