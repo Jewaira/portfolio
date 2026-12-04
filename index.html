@@ -106,6 +106,8 @@
   .figures div { font: 400 .875rem/1.35 var(--sans); color: var(--ink-soft); }
   .figures strong { display: block; font: 800 2rem/1 var(--sans); color: var(--wheat); letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin-bottom: .3rem; }
 
+  .project .repo { margin: .75rem 0 0; font: 500 .9375rem/1.4 var(--sans); }
+
   /* skills */
   dl.skills { margin: 0; display: grid; grid-template-columns: 11rem 1fr; gap: .9rem 1.5rem; }
   dl.skills dt { font: 600 1rem/1.5 var(--sans); }
@@ -224,6 +226,35 @@
           <h3>AI educational video generator</h3>
           <div class="stack">LangGraph, text-to-speech, image and video generation</div>
           <p>A LangGraph pipeline that turns a single topic into a short video, from script and narration to images and quality checks, with a reusable library of characters and assets.</p>
+          <p class="repo"><a href="https://github.com/Jewaira/AI-Driven-Video-Generation">Code on GitHub</a></p>
+        </article>
+        <article class="project">
+          <h3>RAGVault: chat with your PDFs</h3>
+          <div class="stack">FastAPI, LangChain, AWS Bedrock, Chroma, PostgreSQL, Docker</div>
+          <p>Upload a PDF and ask questions about it. Answers cite the page they came from, each chat session stays scoped to its own document, and the whole stack starts with one Docker Compose command. Covered by tests and CI.</p>
+          <p class="repo"><a href="https://github.com/Jewaira/RAGVault">Code on GitHub</a></p>
+        </article>
+        <article class="project">
+          <h3>Freight rate forecasting</h3>
+          <div class="stack">LightGBM, pandas, feature engineering</div>
+          <p>Predicts freight rates with time-based validation and detects noisy labels in the training data. Nearly halves the error of the baseline.</p>
+          <div class="figures">
+            <div><strong>1.98%</strong>MAPE</div>
+            <div><strong>3.68%</strong>baseline MAPE</div>
+          </div>
+          <p class="repo"><a href="https://github.com/Jewaira/freight-rate-forecasting">Code on GitHub</a></p>
+        </article>
+        <article class="project">
+          <h3>Live speech translation</h3>
+          <div class="stack">FastAPI, WebSockets, Whisper, GPT, text-to-speech</div>
+          <p>Speak English in the browser and hear it back in Hindi or Punjabi a few seconds later, streamed over a WebSocket.</p>
+          <p class="repo"><a href="https://github.com/Jewaira/Live-speech-translation">Code on GitHub</a></p>
+        </article>
+        <article class="project">
+          <h3>Hindi speech-to-text API</h3>
+          <div class="stack">NVIDIA NeMo, PyTorch, FastAPI, Docker</div>
+          <p>A Conformer-CTC model served behind a FastAPI endpoint that transcribes short Hindi audio clips, packaged in Docker.</p>
+          <p class="repo"><a href="https://github.com/Jewaira/speech2text-fastapi">Code on GitHub</a></p>
         </article>
       </div>
     </section>
