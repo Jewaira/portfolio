@@ -147,8 +147,7 @@
       <h1>
         Jewaira<br>Khurshid Wani
       </h1>
-      <p class="lede">I build production AI systems: LLM agents that cite their evidence,
-        computer vision that reads engineering drawings, and multimodal models that diagnose crop disease from a photo of a leaf.</p>
+      <p class="lede">I build production AI systems: LLM agents with guardrails enforced in code and evaluation suites that measure them, voice assistants that speak Hindi and English, computer vision that reads engineering drawings, and multimodal models that diagnose crop disease from a photo of a leaf.</p>
       <div class="cta">
         <a class="btn primary" href="#work">See my work</a>
         <a class="btn" href="https://www.linkedin.com/in/jewaira-khurshid-wani-1ba155214/">LinkedIn</a>
@@ -159,7 +158,8 @@
     <section class="block" id="about">
       <h2>About</h2>
       <div class="body">
-        <p>Machine Learning Engineer with 4+ years of building, evaluating and shipping AI across GenAI, LLMs, computer vision and multimodal models. Most of my work runs on Python, PyTorch, LangGraph, FastAPI and AWS, and ends up in front of operations and commercial teams who use it to make decisions.</p>
+        <p>Machine Learning Engineer with 4+ years of building, evaluating and shipping AI across GenAI, LLM agents, speech, computer vision and multimodal models. Most of my work runs on Python, PyTorch, LangGraph, FastAPI and AWS, and ends up in front of operations and commercial teams who use it to make decisions.</p>
+        <p>Lately I focus on making agents trustworthy: tools exposed over the Model Context Protocol, limits that live in code rather than in the prompt, and evaluation suites that are themselves tested against known-good and known-bad behaviour.</p>
       </div>
     </section>
 
@@ -218,6 +218,29 @@
           </div>
         </article>
         <article class="project">
+          <h3>AI support agent over MCP, by chat and voice</h3>
+          <div class="stack">Model Context Protocol, LangGraph, PostgreSQL, FastAPI, WebSockets, Whisper</div>
+          <p>An MCP server that lets any AI client look up orders, track shipments, search the refund policy and open tickets over 99,441 real e-commerce orders. The agent can request refunds, but the limits are enforced in code, every refund waits for a human to approve it, and simultaneous requests can never create a double refund. A LangGraph agent with a customer-privacy guard sits on top, with a voice front end in Hindi, English and Portuguese that you can interrupt mid-answer.</p>
+          <p>A 100-case evaluation suite grades any model on tool calls, database changes and replies, and is itself checked against scripted agents whose scores are known in advance.</p>
+          <div class="figures">
+            <div><strong>99,441</strong>real orders</div>
+            <div><strong>100</strong>evaluation cases</div>
+            <div><strong>66</strong>tests in CI</div>
+          </div>
+          <p class="repo"><a href="https://github.com/Jewaira/commerce-ops-mcp">Code on GitHub</a></p>
+        </article>
+        <article class="project">
+          <h3>AI pull-request reviewer</h3>
+          <div class="stack">GitHub Actions, LLMs, sandboxed test runs, benchmarking</div>
+          <p>A GitHub Action that runs a pull request's tests in a sandbox with no secrets, lints only the lines the PR changed, and asks a model for structured findings, commenting only where it can point at a changed line. It ships with a benchmark of 40 pull requests with planted bugs and clean changes, so its accuracy is measured rather than assumed.</p>
+          <div class="figures">
+            <div><strong>40</strong>benchmark PRs</div>
+            <div><strong>14 / 30</strong>bugs caught by tests<br>and lint alone</div>
+            <div><strong>1 / 6</strong>security bugs caught<br>without a model</div>
+          </div>
+          <p class="repo"><a href="https://github.com/Jewaira/pr-review-agent">Code on GitHub</a></p>
+        </article>
+        <article class="project">
           <h3>MEI vehicle acquisition platform</h3>
           <div class="stack">Python, Playwright, AWS SQS, SQLite, React, D3</div>
           <p>A full-stack platform that sources used vehicles from Craigslist, Facebook Marketplace and OfferUp across all 50 US states, validates VIN check digits and stores de-duplicated listings. An SQS enrichment worker and a React/D3 dashboard track runs live, backed by 490+ tests.</p>
@@ -263,11 +286,11 @@
       <h2>Skills</h2>
       <div class="body">
         <dl class="skills">
-          <dt>GenAI and LLMs</dt><dd>LangGraph, LangChain, RAG, LoRA/PEFT fine-tuning, vision-language models, Amazon Bedrock</dd>
-          <dt>Machine learning</dt><dd>PyTorch, scikit-learn, OpenCV, YOLO, time-series forecasting, NLP</dd>
-          <dt>Engineering and cloud</dt><dd>FastAPI, React, Playwright, Pytest, Docker, AWS (S3, ECS, SQS), Git</dd>
-          <dt>Data and BI</dt><dd>Pandas, NumPy, Amazon QuickSight, Power BI</dd>
-          <dt>Languages</dt><dd>Python, JavaScript</dd>
+          <dt>GenAI and LLMs</dt><dd>LangGraph, LangChain, Model Context Protocol (MCP), RAG, LLM evaluation, LoRA/PEFT fine-tuning, vision-language models, Amazon Bedrock</dd>
+          <dt>Machine learning</dt><dd>PyTorch, scikit-learn, OpenCV, YOLO, time-series forecasting, NLP, speech (Whisper, AWS Transcribe and Polly)</dd>
+          <dt>Engineering and cloud</dt><dd>FastAPI, WebSockets, React, Playwright, Pytest, Docker, GitHub Actions, AWS (S3, ECS, SQS), Git</dd>
+          <dt>Data and BI</dt><dd>Pandas, NumPy, PostgreSQL, SQL, Amazon QuickSight, Power BI</dd>
+          <dt>Languages</dt><dd>Python, JavaScript, SQL</dd>
           <dt>Education</dt><dd>B.Tech in Computer Science, Government College of Engineering &amp; Technology, Safapora, J&amp;K (CGPA 7.94)</dd>
         </dl>
       </div>
